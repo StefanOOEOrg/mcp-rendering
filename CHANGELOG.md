@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Default model is `flux`: the render bridge no longer offers `flux-lora`. The settings
+  `lora_strength` and `lora2` are gone, the bridge ignores them.
+
 ## 0.1.0 — 2026-10-24
 
 Initial release.

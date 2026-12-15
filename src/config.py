@@ -17,7 +17,7 @@ LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 
 # === RENDER BACKEND (ComfyUI wrapper on the LLM server) ===
 RENDER_BACKEND = os.getenv("RENDER_BACKEND", "http://127.0.0.1:8002").rstrip("/")
-# The default settings below (flux-lora, hires + face/hand fix) take ~2-3 min per image,
+# The default settings below (flux, hires + face/hand fix) take ~2-3 min per image,
 # a model switch on the LLM server adds to that; generous so a busy GPU does not fail the call.
 RENDER_TIMEOUT = float(os.getenv("RENDER_TIMEOUT", "600"))
 
@@ -25,7 +25,7 @@ RENDER_TIMEOUT = float(os.getenv("RENDER_TIMEOUT", "600"))
 # gb10-rendering, see llm repo comfyui/bridge.py). Fields left out here (seed, cfg) are chosen
 # by the bridge: random seed, cfg 1 (or 3 when a negative prompt is given).
 RENDER_DEFAULTS = {
-    "model": "flux-lora",       # "qwen" | "flux" | "flux-lora" (+ Heartsync LoRA)
+    "model": "flux",            # "qwen" | "flux"
     "preset": "realistic",      # "realistic" | "final" | "fast" | "anime"
     "width": 1024,
     "height": 1024,
@@ -37,8 +37,6 @@ RENDER_DEFAULTS = {
     "face_fix": {"steps": 25, "denoise": 0.4},
     "hand_fix": True,
     "negative": "",             # non-empty switches to real CFG 3 (~1.5x time)
-    "lora_strength": 0.2,       # Heartsync LoRA 0-2, only used with flux-lora
-    "lora2": 1.33,              # second LoRA (Lustly, anatomy) 0-2 / true / false
 }
 
 # === TELEGRAM (the calling Hermes profile's own bot) ===
