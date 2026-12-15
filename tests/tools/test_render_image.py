@@ -28,8 +28,8 @@ def test_render_image_turns_backend_errors_into_tool_errors(http):
 
 def test_render_image_passes_overrides_to_the_backend(http):
     """Settings given by the caller reach the bridge; unset ones keep the defaults."""
-    render_image("a fox", model="flux", width=1344, height=768, face_fix=False, lora2=0)
+    render_image("a fox", model="qwen", width=1344, height=768, face_fix=False)
     sent = http.calls[0][1]["json"]
-    assert (sent["model"], sent["width"], sent["height"]) == ("flux", 1344, 768)
-    assert sent["face_fix"] is False and sent["lora2"] == 0
+    assert (sent["model"], sent["width"], sent["height"]) == ("qwen", 1344, 768)
+    assert sent["face_fix"] is False
     assert sent["preset"] == "realistic" and sent["steps"] == 32

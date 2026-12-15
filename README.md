@@ -49,13 +49,13 @@ mcp-rendering/
 |------|-------------|
 | `render_image(text, caption="", **settings)` | Renders `text` (English image prompt) and sends it as a photo to the configured Telegram chat with an optional `caption` (max. 1024 characters). Returns a short confirmation; errors (backend down, timeout, invalid setting, Telegram) are raised as `ToolError`. |
 
-**Render settings:** every field of the render bridge can be overridden per call (`model`, `preset`, `width`, `height`, `seed`, `steps`, `guidance`, `sampler`, `scheduler`, `hires`, `face_fix`, `hand_fix`, `negative`, `lora_strength`, `lora2`). Anything not given uses `RENDER_DEFAULTS` in `src/config.py`:
+**Render settings:** every field of the render bridge can be overridden per call (`model`, `preset`, `width`, `height`, `seed`, `steps`, `guidance`, `sampler`, `scheduler`, `hires`, `face_fix`, `hand_fix`, `negative`). Anything not given uses `RENDER_DEFAULTS` in `src/config.py`:
 
 ```python
-{"model": "flux-lora", "preset": "realistic", "width": 1024, "height": 1024,
+{"model": "flux", "preset": "realistic", "width": 1024, "height": 1024,
  "steps": 32, "guidance": 1.85, "sampler": "dpmpp_2m", "scheduler": "beta",
  "hires": {"scale": 1.5, "denoise": 0.4, "steps": 25}, "face_fix": {"steps": 25, "denoise": 0.4},
- "hand_fix": True, "negative": "", "lora_strength": 0.2, "lora2": 1.33}
+ "hand_fix": True, "negative": ""}
 ```
 `seed` is left to the bridge (random). With these defaults a render takes ~2-3 minutes (output 1536×1536 after hires), so the server waits up to `RENDER_TIMEOUT` = 600 s and Hermes needs a longer MCP tool timeout (`timeout: 900` in the `mcp_servers` entry).
 

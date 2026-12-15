@@ -9,7 +9,7 @@ from renderer import RenderError, render_and_send
 from server_instance import server
 
 # Every render setting is optional: None keeps the default from config.RENDER_DEFAULTS
-# (flux-lora, preset realistic, 1024x1024, 32 steps, guidance 1.85, hires + face/hand fix).
+# (flux, preset realistic, 1024x1024, 32 steps, guidance 1.85, hires + face/hand fix).
 Stage = bool | dict
 
 
@@ -23,8 +23,8 @@ def render_image(
     text: Annotated[str, _doc("Image prompt in ENGLISH, concrete and visual.")],
     caption: Annotated[str, _doc("Optional German caption, max. 1024 characters.")] = "",
     *,
-    model: Annotated[Literal["qwen", "flux", "flux-lora"] | None,
-                     _doc("Render engine; default flux-lora.")] = None,
+    model: Annotated[Literal["qwen", "flux"] | None,
+                     _doc("Render engine; default flux.")] = None,
     preset: Annotated[Literal["realistic", "final", "fast", "anime"] | None,
                       _doc("Base settings; default realistic. Explicit fields "
                            "below win over the preset.")] = None,
@@ -43,10 +43,6 @@ def render_image(
                                            "{steps, denoise}; default on.")] = None,
     negative: Annotated[str | None, _doc("What must NOT appear; non-empty "
                                          "switches to real CFG (~1.5x time).")] = None,
-    lora_strength: Annotated[float | None, _doc("Heartsync LoRA 0-2, only with "
-                                                "flux-lora; default 0.2.")] = None,
-    lora2: Annotated[float | bool | None, _doc("Second LoRA (anatomy) 0-2 or "
-                                               "true/false; default 1.33.")] = None,
 ) -> str:
     """Render an image locally on the LLM server and send it straight to the user's Telegram chat.
 
@@ -65,7 +61,6 @@ def render_image(
         "model": model, "preset": preset, "width": width, "height": height, "seed": seed,
         "steps": steps, "guidance": guidance, "sampler": sampler, "scheduler": scheduler,
         "hires": hires, "face_fix": face_fix, "hand_fix": hand_fix, "negative": negative,
-        "lora_strength": lora_strength, "lora2": lora2,
     }
     try:
         render_and_send(text.strip(), caption.strip(), overrides)
